@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Complete HTML Elements Reference Guide"/>
+  <meta name="author" content="HTML Reference Project"/>
+  <meta name="keywords" content="HTML, elements, reference, web development"/>
+  <title>HTML Elements — Complete Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --surface2: #1a1a26;
+      --accent: #ff6b35;
+      --accent2: #00d4aa;
+      --accent3: #7c6af7;
+      --text: #e8e8f0;
+      --text-muted: #888899;
+      --border: #2a2a3a;
+      --code-bg: #0d0d18;
+      --heading: 'Syne', sans-serif;
+      --body: 'Lora', serif;
+      --mono: 'JetBrains Mono', monospace;
+      --radius: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    header {
+      background: linear-gradient(135deg, #0a0a0f 0%, #12102a 50%, #0a1a14 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '</>';
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 22rem;
+      color: rgba(124,106,247,0.04);
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      letter-spacing: -10px;
+    }
+    header h1 {
+      font-family: var(--heading);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent3) 50%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 0.8s ease both;
+    }
+    header p {
+      margin-top: 14px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 10px 14px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    nav a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ── LAYOUT ── */
+    main { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    section {
+      margin-bottom: 70px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: var(--heading);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--text);
+      border-left: 4px solid var(--accent3);
+      padding-left: 16px;
+      margin-bottom: 24px;
+    }
+
+    h3 { font-family: var(--heading); font-size: 1.2rem; color: var(--accent2); margin: 20px 0 10px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    code {
+      font-family: var(--mono);
+      background: var(--code-bg);
+      color: var(--accent2);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: #a8b4ff;
+      margin: 14px 0;
+      line-height: 1.6;
+    }
+
+    .tag { color: #ff8c7a; }
+    .attr { color: #ffd580; }
+    .val  { color: #98c379; }
+    .cm   { color: #5c6370; font-style: italic; }
+
+    /* ── TYPOGRAPHY DEMO ── */
+    .typo-demo { background: var(--surface2); border-radius: var(--radius); padding: 24px; }
+    .typo-demo h1 { font-size: 2rem; color: var(--text); font-family: var(--heading); }
+    .typo-demo h2 { font-size: 1.6rem; color: var(--text); font-family: var(--heading); border: none; padding: 0; }
+    .typo-demo h3 { font-size: 1.3rem; color: var(--accent2); font-family: var(--body); }
+    .typo-demo h4 { font-size: 1.1rem; color: var(--text-muted); }
+    .typo-demo h5 { font-size: 0.95rem; color: var(--text-muted); }
+    .typo-demo h6 { font-size: 0.85rem; color: var(--text-muted); }
+    .typo-demo p  { color: var(--text); margin: 8px 0; }
+
+    /* ── TEXT FORMATTING ── */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .demo-item {
+      background: var(--surface2);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 0.95rem;
+    }
+    .demo-item code { display: block; margin-top: 8px; font-size: 0.75rem; color: var(--text-muted); background: none; padding: 0; }
+
+    /* ── LISTS ── */
+    .list-demo { background: var(--surface2); border-radius: var(--radius); padding: 20px; }
+    .list-demo ul { list-style: disc; padding-left: 24px; }
+    .list-demo ol { list-style: decimal; padding-left: 24px; }
+    .list-demo dl dt { font-weight: 700; color: var(--accent); margin-top: 10px; }
+    .list-demo dl dd { padding-left: 20px; color: var(--text-muted); }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead { background: var(--accent3); color: #fff; }
+    thead th { padding: 12px 16px; text-align: left; font-family: var(--mono); }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:hover { background: var(--surface2); }
+    td { padding: 11px 16px; }
+    tfoot td { background: var(--surface2); font-style: italic; color: var(--text-muted); padding: 10px 16px; }
+
+    /* ── FORMS ── */
+    .form-demo { display: grid; gap: 18px; }
+    label { font-family: var(--mono); font-size: 0.8rem; color: var(--accent2); display: block; margin-bottom: 5px; }
+    input[type="text"], input[type="email"], input[type="password"],
+    input[type="number"], input[type="date"], input[type="time"],
+    input[type="url"], input[type="tel"], input[type="search"],
+    input[type="color"], textarea, select {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: var(--body);
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent3);
+      box-shadow: 0 0 0 3px rgba(124,106,247,0.15);
+    }
+    input[type="range"] { accent-color: var(--accent); width: 100%; }
+    input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width: 16px; height: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .check-group { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .check-group label { font-size: 0.9rem; color: var(--text); display: flex; align-items: center; gap: 6px; margin: 0; }
+    button[type="submit"], .btn {
+      background: linear-gradient(135deg, var(--accent) 0%, #e04e20 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 28px;
+      font-family: var(--heading);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    button[type="submit"]:hover, .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,107,53,0.35);
+    }
+    button[type="reset"] {
+      background: var(--surface2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-family: var(--heading);
+      cursor: pointer;
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    legend { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); padding: 0 8px; }
+    datalist option { background: var(--surface); }
+
+    /* ── MEDIA ── */
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .media-card { background: var(--surface2); border-radius: var(--radius); padding: 18px; }
+    .media-card img { width: 100%; border-radius: 6px; display: block; }
+    audio, video { width: 100%; border-radius: 6px; margin-top: 10px; }
+    figure { margin: 0; }
+    figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; font-style: italic; }
+    .svg-demo svg { display: block; margin: auto; }
+
+    /* ── SEMANTIC ── */
+    .semantic-demo {
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+    }
+    .sem-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent3);
+      position: absolute;
+      top: -10px;
+      left: 14px;
+      background: var(--bg);
+      padding: 0 6px;
+    }
+    article { background: var(--surface2); border-radius: 6px; padding: 16px; margin: 10px 0; }
+    aside { background: rgba(124,106,247,0.08); border-left: 3px solid var(--accent3); padding: 14px; border-radius: 4px; margin: 10px 0; }
+    address { font-style: italic; color: var(--text-muted); }
+
+    /* ── INTERACTIVE ── */
+    details {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+    summary {
+      padding: 14px 18px;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--accent2);
+      list-style: none;
+    }
+    summary::before { content: '▶ '; font-size: 0.7rem; }
+    details[open] summary::before { content: '▼ '; }
+    details > *:not(summary) { padding: 0 18px 16px; color: var(--text-muted); }
+    dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      padding: 30px;
+      max-width: 400px;
+      width: 90%;
+    }
+    dialog::backdrop { background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
+    dialog h3 { font-family: var(--heading); margin-bottom: 10px; }
+    dialog p { color: var(--text-muted); margin-bottom: 20px; }
+    .dialog-btns { display: flex; gap: 10px; justify-content: flex-end; }
+    progress { width: 100%; height: 10px; border-radius: 5px; overflow: hidden; accent-color: var(--accent2); }
+    meter { width: 100%; height: 16px; accent-color: var(--accent); }
+
+    /* ── INLINE SEMANTICS ── */
+    abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
+    mark { background: rgba(255,107,53,0.25); color: var(--accent); border-radius: 3px; padding: 0 3px; }
+    del { color: #666; text-decoration: line-through; }
+    ins { color: var(--accent2); text-decoration: underline; }
+    kbd { background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 2px 7px; font-family: var(--mono); font-size: 0.85em; }
+    samp { font-family: var(--mono); color: var(--accent2); }
+    var { font-style: italic; color: var(--accent); }
+    time { color: var(--accent3); font-family: var(--mono); }
+    cite { font-style: italic; color: var(--text-muted); }
+    q::before { content: '"'; color: var(--accent); }
+    q::after  { content: '"'; color: var(--accent); }
+    dfn { font-style: italic; color: var(--accent2); border-bottom: 1px dashed; }
+    small { font-size: 0.8em; color: var(--text-muted); }
+    sub, sup { font-size: 0.75em; }
+
+    /* ── BLOCKQUOTE ── */
+    blockquote {
+      border-left: 4px solid var(--accent);
+      margin: 0;
+      padding: 16px 20px;
+      background: rgba(255,107,53,0.07);
+      border-radius: 0 6px 6px 0;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* ── CANVAS ── */
+    canvas {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ── MISC UTILITY ── */
+    .tag-badge {
+      display: inline-block;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent3);
+      margin: 4px;
+    }
+    hr { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; color: var(--accent); }
+    .map-demo { display: flex; flex-direction: column; gap: 10px; }
+    .map-demo img { max-width: 100%; border-radius: 6px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 40px 20px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    footer address { font-style: normal; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════ HEADER -->
+<header>
+  <h1>HTML Elements</h1>
+  <p>A complete in-depth reference with live demos — every element, every category</p>
+</header>
+
+<!-- ════════════════════════════════════════════ NAV -->
+<nav aria-label="Section navigation">
+  <a href="#document">Document</a>
+  <a href="#typography">Typography</a>
+  <a href="#text">Text</a>
+  <a href="#lists">Lists</a>
+  <a href="#links">Links</a>
+  <a href="#tables">Tables</a>
+  <a href="#forms">Forms</a>
+  <a href="#media">Media</a>
+  <a href="#semantic">Semantic</a>
+  <a href="#interactive">Interactive</a>
+  <a href="#inline">Inline</a>
+  <a href="#canvas">Canvas/SVG</a>
+  <a href="#meta">Meta/Head</a>
+  <a href="#misc">Misc</a>
+</nav>
+
+<!-- ════════════════════════════════════════════ MAIN -->
+<main>
+
+  <!-- ── 1. DOCUMENT STRUCTURE -->
+  <section id="document">
+    <div class="section-label">01 — Document Structure</div>
+    <h2>Document Structure Elements</h2>
+    <div class="card">
+      <p>These elements form the skeleton of every HTML page:</p>
+      <pre><span class="cm">&lt;!-- Document Type Declaration --&gt;</span>
+<span class="tag">&lt;!DOCTYPE</span> <span class="attr">html</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Page Title<span class="tag">&lt;/title&gt;</span>
+    <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;style&gt;</span> <span class="cm">/* Inline CSS */</span> <span class="tag">&lt;/style&gt;</span>
+    <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"app.js"</span> <span class="attr">defer</span><span class="tag">&gt;&lt;/script&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+
+  <span class="tag">&lt;body&gt;</span>
+    <span class="cm">&lt;!-- All visible content goes here --&gt;</span>
+    <span class="tag">&lt;header&gt;</span>...<span class="tag">&lt;/header&gt;</span>
+    <span class="tag">&lt;main&gt;</span>...<span class="tag">&lt;/main&gt;</span>
+    <span class="tag">&lt;footer&gt;</span>...<span class="tag">&lt;/footer&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+
+<span class="tag">&lt;/html&gt;</span></pre>
+
+      <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="tag-badge">&lt;!DOCTYPE&gt;</span>
+        <span class="tag-badge">&lt;html&gt;</span>
+        <span class="tag-badge">&lt;head&gt;</span>
+        <span class="tag-badge">&lt;body&gt;</span>
+        <span class="tag-badge">&lt;title&gt;</span>
+        <span class="tag-badge">&lt;meta&gt;</span>
+        <span class="tag-badge">&lt;link&gt;</span>
+        <span class="tag-badge">&lt;style&gt;</span>
+        <span class="tag-badge">&lt;script&gt;</span>
+        <span class="tag-badge">&lt;noscript&gt;</span>
+        <span class="tag-badge">&lt;base&gt;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2. TYPOGRAPHY / HEADINGS -->
+  <section id="typography">
+    <div class="section-label">02 — Typography</div>
+    <h2>Headings &amp; Paragraphs</h2>
+    <div class="card">
+      <div class="typo-demo">
+        <h1>Heading 1 — &lt;h1&gt;</h1>
+        <h2>Heading 2 — &lt;h2&gt;</h2>
+        <h3>Heading 3 — &lt;h3&gt;</h3>
+        <h4>Heading 4 — &lt;h4&gt;</h4>
+        <h5>Heading 5 — &lt;h5&gt;</h5>
+        <h6>Heading 6 — &lt;h6&gt;</h6>
+        <hr/>
+        <p>This is a <strong>&lt;p&gt;</strong> paragraph. The paragraph element represents a block of text and is one of the most fundamental elements in HTML. It automatically adds spacing above and below.</p>
+        <p>A second paragraph. Browsers always display paragraphs on new lines with some space between them.</p>
+        <blockquote>
+          "This is a <strong>&lt;blockquote&gt;</strong> — used for longer quotations from another source." — Author Name
+        </blockquote>
+        <p>Pre-formatted text using <code>&lt;pre&gt;</code>:</p>
+        <pre>  function greet(name) {
+    return `Hello, ${name}!`;
+  }</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. TEXT FORMATTING -->
+  <section id="text">
+    <div class="section-label">03 — Text Formatting</div>
+    <h2>Inline Text Elements</h2>
+    <div class="card">
+      <div class="demo-grid">
+        <div class="demo-item"><strong>Bold Text</strong><code>&lt;strong&gt; / &lt;b&gt;</code></div>
+        <div class="demo-item"><em>Italic Text</em><code>&lt;em&gt; / &lt;i&gt;</code></div>
+        <div class="demo-item"><u>Underlined Text</u><code>&lt;u&gt;</code></div>
+        <div class="demo-item"><s>Strikethrough</s><code>&lt;s&gt;</code></div>
+        <div class="demo-item"><mark>Highlighted Text</mark><code>&lt;mark&gt;</code></div>
+        <div class="demo-item"><small>Small Text</small><code>&lt;small&gt;</code></div>
+        <div class="demo-item">H<sub>2</sub>O subscript<code>&lt;sub&gt;</code></div>
+        <div class="demo-item">X<sup>2</sup> superscript<code>&lt;sup&gt;</code></div>
+        <div class="demo-item"><del>Deleted text</del><code>&lt;del&gt;</code></div>
+        <div class="demo-item"><ins>Inserted text</ins><code>&lt;ins&gt;</code></div>
+        <div class="demo-item"><code>inline code</code><code>&lt;code&gt;</code></div>
+        <div class="demo-item"><kbd>Ctrl+C</kbd> keyboard<code>&lt;kbd&gt;</code></div>
+        <div class="demo-item"><samp>Output: OK</samp><code>&lt;samp&gt;</code></div>
+        <div class="demo-item"><var>x = y + z</var><code>&lt;var&gt;</code></div>
+        <div class="demo-item"><abbr title="HyperText Markup Language">HTML</abbr> abbreviation<code>&lt;abbr&gt;</code></div>
+        <div class="demo-item"><cite>The Web Story</cite><code>&lt;cite&gt;</code></div>
+        <div class="demo-item"><dfn>HTML</dfn> definition<code>&lt;dfn&gt;</code></div>
+        <div class="demo-item"><time datetime="2024-01-01">Jan 1, 2024</time><code>&lt;time&gt;</code></div>
+        <div class="demo-item"><q>Short quote here</q><code>&lt;q&gt;</code></div>
+        <div class="demo-item"><bdo dir="rtl">Reversed text</bdo><code>&lt;bdo&gt;</code></div>
+        <div class="demo-item"><span style="color:var(--accent)">Span wrapper</span><code>&lt;span&gt;</code></div>
+        <div class="demo-item">Line<br>Break below<code>&lt;br&gt;</code></div>
+        <div class="demo-item"><wbr/> Word&shy;Break hint<code>&lt;wbr&gt; &lt;wbr&gt;</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 4. LISTS -->
+  <section id="lists">
+    <div class="section-label">04 — Lists</div>
+    <h2>List Elements</h2>
+    <div class="card">
+      <div class="list-demo">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;flex-wrap:wrap;">
+          <div>
+            <h3>Unordered List</h3>
+            <ul>
+              <li>HTML</li>
+              <li>CSS
+                <ul>
+                  <li>Flexbox</li>
+                  <li>Grid</li>
+                </ul>
+              </li>
+              <li>JavaScript</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Ordered List</h3>
+            <ol>
+              <li>Plan the structure</li>
+              <li>Write HTML</li>
+              <li>Style with CSS</li>
+              <li>Add JS logic</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Definition List</h3>
+            <dl>
+              <dt>HTML</dt>
+              <dd>HyperText Markup Language</dd>
+              <dt>CSS</dt>
+              <dd>Cascading Style Sheets</dd>
+              <dt>JS</dt>
+              <dd>JavaScript</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <pre style="margin-top:16px;"><span class="tag">&lt;ul&gt;</span> <span class="tag">&lt;li&gt;</span>Item<span class="tag">&lt;/li&gt;</span> <span class="tag">&lt;/ul&gt;</span>  <span class="cm"><!-- Unordered --></span>
+<span class="tag">&lt;ol</span> <span class="attr">start</span>=<span class="val">"1"</span> <span class="attr">type</span>=<span class="val">"1"</span><span class="tag">&gt;</span> <span class="tag">&lt;li&gt;</span>Item<span class="tag">&lt;/li&gt;</span> <span class="tag">&lt;/ol&gt;</span>  <span class="cm"><!-- Ordered --></span>
+<span class="tag">&lt;dl&gt;</span> <span class="tag">&lt;dt&gt;</span>Term<span class="tag">&lt;/dt&gt;</span> <span class="tag">&lt;dd&gt;</span>Description<span class="tag">&lt;/dd&gt;</span> <span class="tag">&lt;/dl&gt;</span> <span class="cm"><!-- Definition --></span></pre>
+    </div>
+  </section>
+
+  <!-- ── 5. LINKS & ANCHORS -->
+  <section id="links">
+    <div class="section-label">05 — Links &amp; Anchors</div>
+    <h2>Anchor Element &lt;a&gt;</h2>
+    <div class="card">
+      <div class="demo-grid">
+        <div class="demo-item"><a href="https://developer.mozilla.org" target="_blank" rel="noopener">External Link</a><code>target="_blank"</code></div>
+        <div class="demo-item"><a href="#top">Internal Anchor</a><code>href="#id"</code></div>
+        <div class="demo-item"><a href="mailto:hello@example.com">Email Link</a><code>href="mailto:"</code></div>
+        <div class="demo-item"><a href="tel:+911234567890">Phone Link</a><code>href="tel:"</code></div>
+        <div class="demo-item"><a href="page.html" download>Download File</a><code>download attr</code></div>
+        <div class="demo-item"><a href="#" title="Tooltip text" aria-label="Accessible link">Accessible Link</a><code>aria-label</code></div>
+      </div>
+      <pre style="margin-top:16px;"><span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://example.com"</span> <span class="attr">target</span>=<span class="val">"_blank"</span> <span class="attr">rel</span>=<span class="val">"noopener noreferrer"</span><span class="tag">&gt;</span>
+  Visit Example
+<span class="tag">&lt;/a&gt;</span></pre>
+    </div>
+  </section>
+
+  <!-- ── 6. TABLES -->
+  <section id="tables">
+    <div class="section-label">06 — Tables</div>
+    <h2>Table Elements</h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <caption style="color:var(--text-muted);font-size:0.85rem;padding:8px;text-align:left;font-style:italic;">Table: HTML table elements reference</caption>
+          <colgroup>
+            <col style="width:20%"/>
+            <col style="width:30%"/>
+            <col style="width:25%"/>
+            <col style="width:25%"/>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Element</th>
+              <th scope="col">Purpose</th>
+              <th scope="col">Parent</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;table&gt;</code></td><td>Container for all table parts</td><td>Any block element</td><td>Use for tabular data</td></tr>
+            <tr><td><code>&lt;thead&gt;</code></td><td>Table header section</td><td>&lt;table&gt;</td><td>Contains &lt;tr&gt; rows</td></tr>
+            <tr><td><code>&lt;tbody&gt;</code></td><td>Table body section</td><td>&lt;table&gt;</td><td>Main data rows</td></tr>
+            <tr><td><code>&lt;tfoot&gt;</code></td><td>Table footer section</td><td>&lt;table&gt;</td><td>Summaries, totals</td></tr>
+            <tr><td><code>&lt;tr&gt;</code></td><td>Table row</td><td>thead/tbody/tfoot</td><td>Contains td or th</td></tr>
+            <tr><td><code>&lt;th&gt;</code></td><td>Header cell</td><td>&lt;tr&gt;</td><td>Bold, centered by default</td></tr>
+            <tr><td><code>&lt;td&gt;</code></td><td>Data cell</td><td>&lt;tr&gt;</td><td>colspan/rowspan attrs</td></tr>
+            <tr><td><code>&lt;caption&gt;</code></td><td>Table title</td><td>&lt;table&gt;</td><td>First child of table</td></tr>
+            <tr><td><code>&lt;colgroup&gt;</code></td><td>Column grouping</td><td>&lt;table&gt;</td><td>Style whole columns</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="4">Total: 9 table-related elements covered</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 7. FORMS -->
+  <section id="forms">
+    <div class="section-label">07 — Forms</div>
+    <h2>Form Elements &amp; Input Types</h2>
+    <div class="card">
+      <form action="#" method="post" enctype="multipart/form-data" novalidate>
+        <div class="form-demo">
+
+          <fieldset>
+            <legend>Personal Information</legend>
+            <div class="form-row">
+              <div>
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="fname" placeholder="John" required autocomplete="given-name"/>
+              </div>
+              <div>
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="lname" placeholder="Doe" autocomplete="family-name"/>
+              </div>
+            </div>
+            <label for="email" style="margin-top:14px;display:block;">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" autocomplete="email"/>
+            <label for="phone" style="margin-top:14px;display:block;">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210"/>
+            <label for="dob" style="margin-top:14px;display:block;">Date of Birth</label>
+            <input type="date" id="dob" name="dob"/>
+          </fieldset>
+
+          <fieldset>
+            <legend>Account Details</legend>
+            <label for="username">Username (with datalist)</label>
+            <input type="text" id="username" name="username" list="suggestions" placeholder="Type to see suggestions"/>
+            <datalist id="suggestions">
+              <option value="johndev"/>
+              <option value="webmaster"/>
+              <option value="htmlguru"/>
+            </datalist>
+            <label for="pass" style="margin-top:14px;display:block;">Password</label>
+            <input type="password" id="pass" name="pass" minlength="8" placeholder="Min 8 chars"/>
+            <label for="website" style="margin-top:14px;display:block;">Website URL</label>
+            <input type="url" id="website" name="website" placeholder="https://yoursite.com"/>
+          </fieldset>
+
+          <fieldset>
+            <legend>Preferences &amp; Settings</legend>
+            <label for="age">Age: <span id="ageVal">25</span></label>
+            <input type="range" id="age" name="age" min="1" max="100" value="25"
+              oninput="document.getElementById('ageVal').textContent=this.value"/>
+            <label for="quantity" style="margin-top:14px;display:block;">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="0" max="99" step="1" value="1"/>
+            <label for="apptTime" style="margin-top:14px;display:block;">Appointment Time</label>
+            <input type="time" id="apptTime" name="apptTime"/>
+            <label for="favcolor" style="margin-top:14px;display:block;">Favourite Colour</label>
+            <input type="color" id="favcolor" name="favcolor" value="#7c6af7"/>
+          </fieldset>
+
+          <fieldset>
+            <legend>Selections</legend>
+            <label for="country">Country (select)</label>
+            <select id="country" name="country">
+              <optgroup label="Asia">
+                <option value="in" selected>India</option>
+                <option value="jp">Japan</option>
+              </optgroup>
+              <optgroup label="Europe">
+                <option value="de">Germany</option>
+                <option value="fr">France</option>
+              </optgroup>
+            </select>
+
+            <label style="margin-top:14px;display:block;">Skills (multi-select)</label>
+            <select name="skills" multiple size="4" style="height:auto;">
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+              <option value="js">JavaScript</option>
+              <option value="py">Python</option>
+            </select>
+
+            <label style="margin-top:14px;display:block;">Gender (radio)</label>
+            <div class="check-group">
+              <label><input type="radio" name="gender" value="m"/> Male</label>
+              <label><input type="radio" name="gender" value="f"/> Female</label>
+              <label><input type="radio" name="gender" value="o"/> Other</label>
+            </div>
+
+            <label style="margin-top:14px;display:block;">Interests (checkboxes)</label>
+            <div class="check-group">
+              <label><input type="checkbox" name="interest" value="code" checked/> Coding</label>
+              <label><input type="checkbox" name="interest" value="design"/> Design</label>
+              <label><input type="checkbox" name="interest" value="music"/> Music</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>File &amp; Search</legend>
+            <label for="avatar">Upload Avatar</label>
+            <input type="file" id="avatar" name="avatar" accept="image/*" multiple/>
+            <label for="search" style="margin-top:14px;display:block;">Search</label>
+            <input type="search" id="search" name="q" placeholder="Search..."/>
+            <label for="hidden-note" style="margin-top:14px;display:block;">Hidden field (invisible below)</label>
+            <input type="hidden" id="hidden-note" name="token" value="abc123"/>
+            <small style="color:var(--text-muted);">A &lt;input type="hidden"&gt; is present but invisible.</small>
+          </fieldset>
+
+          <fieldset>
+            <legend>Message</legend>
+            <label for="msg">Message (textarea)</label>
+            <textarea id="msg" name="msg" rows="4" placeholder="Write your message here..." maxlength="500"></textarea>
+            <label for="prog" style="margin-top:14px;display:block;">Progress</label>
+            <progress id="prog" value="70" max="100">70%</progress>
+            <label for="disk" style="margin-top:14px;display:block;">Disk usage (meter)</label>
+            <meter id="disk" min="0" max="100" low="30" high="75" optimum="50" value="60">60%</meter>
+            <label for="output-demo" style="margin-top:14px;display:block;">Output element</label>
+            <output id="output-demo" for="age">Result appears here</output>
+          </fieldset>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="submit">Submit Form</button>
+            <button type="reset">Reset</button>
+            <button type="button" class="btn" onclick="alert('Button clicked!')" style="background:linear-gradient(135deg,var(--accent3),#5a4fd1);">JS Button</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── 8. MEDIA -->
+  <section id="media">
+    <div class="section-label">08 — Media</div>
+    <h2>Media Elements</h2>
+    <div class="card">
+      <div class="media-grid">
+
+        <div class="media-card">
+          <h3>&lt;img&gt;</h3>
+          <figure>
+            <img src="https://picsum.photos/seed/html/400/200" alt="Random landscape sample image" loading="lazy" width="400" height="200"/>
+            <figcaption>Sample image via picsum — &lt;figure&gt; + &lt;figcaption&gt;</figcaption>
+          </figure>
+          <pre style="margin-top:12px;font-size:0.75rem;"><span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"photo.jpg"</span>
+     <span class="attr">alt</span>=<span class="val">"Description"</span>
+     <span class="attr">loading</span>=<span class="val">"lazy"</span>
+     <span class="attr">width</span>=<span class="val">"400"</span>
+     <span class="attr">height</span>=<span class="val">"200"</span><span class="tag">/&gt;</span></pre>
+        </div>
+
+        <div class="media-card">
+          <h3>&lt;picture&gt; (Responsive)</h3>
+          <picture>
+            <source media="(min-width:600px)" srcset="https://picsum.photos/seed/wide/400/150"/>
+            <source media="(max-width:599px)" srcset="https://picsum.photos/seed/narrow/300/200"/>
+            <img src="https://picsum.photos/seed/fallback/300/150" alt="Responsive picture element" loading="lazy" style="width:100%;border-radius:6px;"/>
+          </picture>
+          <pre style="margin-top:12px;font-size:0.75rem;"><span class="tag">&lt;picture&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">media</span>=<span class="val">"(min-width:600px)"</span>
+          <span class="attr">srcset</span>=<span class="val">"large.jpg"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"default.jpg"</span> <span class="attr">alt</span>=<span class="val">"..."</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/picture&gt;</span></pre>
+        </div>
+
+        <div class="media-card">
+          <h3>&lt;audio&gt;</h3>
+          <audio controls>
+            <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg"/>
+            <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg"/>
+            Your browser does not support the audio element.
+          </audio>
+          <pre style="margin-top:12px;font-size:0.75rem;"><span class="tag">&lt;audio</span> <span class="attr">controls</span> <span class="attr">loop</span> <span class="attr">muted</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="val">"audio.mp3"</span>
+          <span class="attr">type</span>=<span class="val">"audio/mpeg"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/audio&gt;</span></pre>
+        </div>
+
+        <div class="media-card">
+          <h3>&lt;video&gt;</h3>
+          <video controls width="100%" poster="https://picsum.photos/seed/video/400/200" style="border-radius:6px;">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"/>
+            <track kind="subtitles" src="subtitles.vtt" srclang="en" label="English"/>
+            Your browser does not support the video element.
+          </video>
+          <pre style="margin-top:12px;font-size:0.75rem;"><span class="tag">&lt;video</span> <span class="attr">controls</span> <span class="attr">poster</span>=<span class="val">"thumb.jpg"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="val">"video.mp4"</span>
+          <span class="attr">type</span>=<span class="val">"video/mp4"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;track</span> <span class="attr">kind</span>=<span class="val">"subtitles"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/video&gt;</span></pre>
+        </div>
+
+        <div class="media-card">
+          <h3>&lt;iframe&gt;</h3>
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=72.8,18.9,72.9,19.0&layer=mapnik"
+            width="100%" height="200" frameborder="0" loading="lazy"
+            title="OpenStreetMap of Mumbai" allowfullscreen
+            style="border-radius:6px;border:1px solid var(--border);"></iframe>
+          <pre style="margin-top:12px;font-size:0.75rem;"><span class="tag">&lt;iframe</span>
+  <span class="attr">src</span>=<span class="val">"url"</span>
+  <span class="attr">title</span>=<span class="val">"Description"</span>
+  <span class="attr">loading</span>=<span class="val">"lazy"</span>
+  <span class="attr">allowfullscreen</span><span class="tag">&gt;
+&lt;/iframe&gt;</span></pre>
+        </div>
+
+        <div class="media-card svg-demo">
+          <h3>&lt;svg&gt; Inline</h3>
+          <svg viewBox="0 0 200 120" width="200" height="120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:1"/>
+                <stop offset="100%" style="stop-color:#7c6af7;stop-opacity:1"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="80" height="80" rx="12" fill="url(#g1)" opacity="0.85"/>
+            <circle cx="140" cy="60" r="40" fill="none" stroke="#00d4aa" stroke-width="4"/>
+            <polygon points="100,15 115,45 145,45 122,63 130,95 100,75 70,95 78,63 55,45 85,45" fill="#ffd580" opacity="0.7"/>
+            <text x="10" y="112" fill="#888899" font-size="9" font-family="monospace">&lt;rect&gt; &lt;circle&gt; &lt;polygon&gt; &lt;text&gt;</text>
+          </svg>
+          <pre style="margin-top:12px;font-size:0.72rem;"><span class="tag">&lt;svg</span> <span class="attr">viewBox</span>=<span class="val">"0 0 200 120"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;rect</span> <span class="attr">x</span>=<span class="val">"10"</span> <span class="attr">y</span>=<span class="val">"10"</span> <span class="attr">rx</span>=<span class="val">"12"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;circle</span> <span class="attr">cx</span>=<span class="val">"140"</span> <span class="attr">cy</span>=<span class="val">"60"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;text</span> <span class="attr">x</span>=<span class="val">"10"</span> <span class="attr">y</span>=<span class="val">"112"</span><span class="tag">&gt;</span>Label<span class="tag">&lt;/text&gt;</span>
+<span class="tag">&lt;/svg&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 9. SEMANTIC / LAYOUT -->
+  <section id="semantic">
+    <div class="section-label">09 — Semantic / Layout</div>
+    <h2>Semantic Layout Elements</h2>
+    <div class="card">
+      <div class="semantic-demo">
+        <span class="sem-label">&lt;header&gt;</span>
+        <div style="background:rgba(255,107,53,0.08);border:1px dashed rgba(255,107,53,0.3);border-radius:6px;padding:12px;margin-bottom:10px;font-size:0.9rem;color:var(--text-muted);">Site Header / Hero / Logo area</div>
+
+        <div style="display:grid;grid-template-columns:1fr 3fr;gap:10px;margin-bottom:10px;">
+          <div style="background:rgba(124,106,247,0.1);border:1px dashed rgba(124,106,247,0.3);border-radius:6px;padding:12px;font-size:0.85rem;color:var(--text-muted);">
+            <span style="font-family:var(--mono);font-size:0.65rem;color:var(--accent3);">&lt;nav&gt;</span><br/>Navigation links
+          </div>
+          <div>
+            <div style="background:rgba(0,212,170,0.08);border:1px dashed rgba(0,212,170,0.3);border-radius:6px;padding:12px;font-size:0.85rem;color:var(--text-muted);margin-bottom:8px;">
+              <span style="font-family:var(--mono);font-size:0.65rem;color:var(--accent2);">&lt;main&gt;</span>
+              <article style="margin-top:8px;padding:10px;"><span style="font-family:var(--mono);font-size:0.65rem;">&lt;article&gt;</span> — Self-contained content block</article>
+              <aside style="margin-top:8px;"><span style="font-family:var(--mono);font-size:0.65rem;">&lt;aside&gt;</span> — Sidebar / related content</aside>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,107,53,0.05);border:1px dashed rgba(255,107,53,0.2);border-radius:6px;padding:10px;font-size:0.85rem;color:var(--text-muted);">
+          <span style="font-family:var(--mono);font-size:0.65rem;color:var(--accent3);">&lt;footer&gt;</span> — Closing info, links, copyright
+        </div>
+      </div>
+
+      <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="tag-badge">&lt;header&gt;</span>
+        <span class="tag-badge">&lt;nav&gt;</span>
+        <span class="tag-badge">&lt;main&gt;</span>
+        <span class="tag-badge">&lt;article&gt;</span>
+        <span class="tag-badge">&lt;section&gt;</span>
+        <span class="tag-badge">&lt;aside&gt;</span>
+        <span class="tag-badge">&lt;footer&gt;</span>
+        <span class="tag-badge">&lt;div&gt;</span>
+        <span class="tag-badge">&lt;span&gt;</span>
+        <span class="tag-badge">&lt;address&gt;</span>
+      </div>
+
+      <div style="margin-top:18px;">
+        <address>
+          Contact: <a href="mailto:webmaster@example.com">webmaster@example.com</a><br/>
+          123 Web Dev Lane, Internet City — this is an <code>&lt;address&gt;</code> element.
+        </address>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 10. INTERACTIVE -->
+  <section id="interactive">
+    <div class="section-label">10 — Interactive Elements</div>
+    <h2>Interactive &amp; Dynamic Elements</h2>
+    <div class="card">
+
+      <h3>&lt;details&gt; &amp; &lt;summary&gt;</h3>
+      <details>
+        <summary>What is HTML?</summary>
+        <p>HTML (HyperText Markup Language) is the standard language for creating web pages. It describes the structure of a web page using a series of elements represented by tags.</p>
+      </details>
+      <details>
+        <summary>What is the DOM?</summary>
+        <p>The Document Object Model (DOM) is a programming interface for web documents. It represents the structure of HTML/XML documents as a tree of objects that can be manipulated with JavaScript.</p>
+      </details>
+      <details>
+        <summary>What are semantic elements?</summary>
+        <p>Semantic elements are HTML elements that carry meaning about their content — e.g., <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code> — rather than purely presentational ones like <code>&lt;div&gt;</code>.</p>
+      </details>
+
+      <h3 style="margin-top:24px;">&lt;dialog&gt;</h3>
+      <button class="btn" onclick="document.getElementById('myDialog').showModal()">Open Dialog</button>
+      <dialog id="myDialog" aria-labelledby="dialog-title" aria-modal="true">
+        <h3 id="dialog-title">Modal Dialog</h3>
+        <p>This is a native HTML <code>&lt;dialog&gt;</code> element with <code>.showModal()</code>. Click Escape or the button below to close.</p>
+        <div class="dialog-btns">
+          <button class="btn" onclick="document.getElementById('myDialog').close()">Close</button>
+        </div>
+      </dialog>
+
+      <h3 style="margin-top:24px;">&lt;progress&gt; &amp; &lt;meter&gt;</h3>
+      <div style="display:grid;gap:14px;">
+        <div>
+          <label>Download progress: 65%</label>
+          <progress value="65" max="100" style="width:100%;height:12px;">65%</progress>
+        </div>
+        <div>
+          <label>Battery level (meter)</label>
+          <meter min="0" max="100" low="20" high="80" optimum="100" value="42" style="width:100%;height:18px;">42%</meter>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 11. INLINE SEMANTICS COLLECTION -->
+  <section id="inline">
+    <div class="section-label">11 — Inline &amp; Phrasing Semantics</div>
+    <h2>Inline Semantic Showcase</h2>
+    <div class="card">
+      <p>
+        Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.
+        The compound <abbr title="Deoxyribonucleic Acid">DNA</abbr> formula is C<sub>5</sub>H<sub>5</sub>N<sub>5</sub>.
+        Einstein's <var>E</var> = <var>m</var><var>c</var><sup>2</sup> is famous.
+        The terminal output was <samp>Build successful</samp>.
+        Published on <time datetime="2024-06-15">June 15, 2024</time>.
+        <mark>This sentence is highlighted</mark> for emphasis.
+        The old price was <del>₹999</del> — now <ins>₹499</ins>.
+        As <cite>MDN Web Docs</cite> explains: <q>HTML is the language of the web.</q>
+        <dfn>Semantic HTML</dfn> means using elements for their intended purpose.
+        <small>Terms &amp; conditions apply.</small>
+      </p>
+      <hr/>
+      <blockquote cite="https://developer.mozilla.org">
+        "The &lt;blockquote&gt; element indicates that the enclosed text is an extended quotation. Usually, this is rendered visually by indentation. A URL for the source of the quotation may be given using the cite attribute."
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ── 12. CANVAS + SVG -->
+  <section id="canvas">
+    <div class="section-label">12 — Canvas &amp; SVG</div>
+    <h2>&lt;canvas&gt; Element</h2>
+    <div class="card">
+      <canvas id="myCanvas" width="600" height="160" style="max-width:100%;"></canvas>
+      <pre style="margin-top:14px;"><span class="tag">&lt;canvas</span> <span class="attr">id</span>=<span class="val">"myCanvas"</span> <span class="attr">width</span>=<span class="val">"600"</span> <span class="attr">height</span>=<span class="val">"160"</span><span class="tag">&gt;&lt;/canvas&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+  <span class="attr">const</span> ctx = canvas.getContext(<span class="val">'2d'</span>);
+  <span class="cm">// Draw shapes, text, images...</span>
+<span class="tag">&lt;/script&gt;</span></pre>
+    </div>
+  </section>
+
+  <!-- ── 13. META / HEAD ELEMENTS -->
+  <section id="meta">
+    <div class="section-label">13 — Meta &amp; Head</div>
+    <h2>&lt;head&gt; Elements In Depth</h2>
+    <div class="card">
+      <pre><span class="tag">&lt;head&gt;</span>
+
+  <span class="cm">&lt;!-- Character encoding --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- Viewport for responsive design --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- SEO meta tags --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"description"</span> <span class="attr">content</span>=<span class="val">"Page description for SEO"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"keywords"</span> <span class="attr">content</span>=<span class="val">"html, css, web"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"author"</span> <span class="attr">content</span>=<span class="val">"Your Name"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"robots"</span> <span class="attr">content</span>=<span class="val">"index, follow"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- Open Graph (Social sharing) --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:title"</span> <span class="attr">content</span>=<span class="val">"Page Title"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:description"</span> <span class="attr">content</span>=<span class="val">"..."</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:image"</span> <span class="attr">content</span>=<span class="val">"thumb.jpg"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- Twitter Card --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"twitter:card"</span> <span class="attr">content</span>=<span class="val">"summary_large_image"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- Favicon --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"icon"</span> <span class="attr">href</span>=<span class="val">"favicon.ico"</span> <span class="attr">type</span>=<span class="val">"image/x-icon"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- External CSS --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- Preconnect for performance --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"preconnect"</span> <span class="attr">href</span>=<span class="val">"https://fonts.googleapis.com"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- Base URL --&gt;</span>
+  <span class="tag">&lt;base</span> <span class="attr">href</span>=<span class="val">"https://mysite.com/"</span> <span class="attr">target</span>=<span class="val">"_blank"</span><span class="tag">/&gt;</span>
+
+  <span class="cm">&lt;!-- HTTP Equiv --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">http-equiv</span>=<span class="val">"X-UA-Compatible"</span> <span class="attr">content</span>=<span class="val">"IE=edge"</span><span class="tag">/&gt;</span>
+
+  <span class="tag">&lt;title&gt;</span>My Website Title<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/head&gt;</span></pre>
+    </div>
+  </section>
+
+  <!-- ── 14. MISCELLANEOUS -->
+  <section id="misc">
+    <div class="section-label">14 — Miscellaneous</div>
+    <h2>Miscellaneous Elements</h2>
+    <div class="card">
+
+      <h3>&lt;template&gt; — Hidden reusable markup</h3>
+      <pre><span class="tag">&lt;template</span> <span class="attr">id</span>=<span class="val">"card-template"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card"</span><span class="tag">&gt;&lt;slot</span> <span class="attr">name</span>=<span class="val">"title"</span><span class="tag">&gt;&lt;/slot&gt;&lt;/div&gt;</span>
+<span class="tag">&lt;/template&gt;</span></pre>
+
+      <h3>&lt;noscript&gt;</h3>
+      <pre><span class="tag">&lt;noscript&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Please enable JavaScript to use this page.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/noscript&gt;</span></pre>
+
+      <h3>&lt;object&gt;, &lt;embed&gt;, &lt;param&gt;</h3>
+      <pre><span class="tag">&lt;object</span> <span class="attr">data</span>=<span class="val">"file.pdf"</span> <span class="attr">type</span>=<span class="val">"application/pdf"</span> <span class="attr">width</span>=<span class="val">"100%"</span> <span class="attr">height</span>=<span class="val">"400"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;param</span> <span class="attr">name</span>=<span class="val">"autoplay"</span> <span class="attr">value</span>=<span class="val">"true"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Fallback content<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/object&gt;</span></pre>
+
+      <h3>&lt;map&gt; and &lt;area&gt; (Image Maps)</h3>
+      <div class="map-demo">
+        <img src="https://picsum.photos/seed/map/400/150" alt="Image map demo" usemap="#demomap" style="max-width:400px;border-radius:6px;"/>
+        <map name="demomap">
+          <area shape="rect" coords="0,0,200,150" href="#" alt="Left half" title="Left region"/>
+          <area shape="rect" coords="200,0,400,150" href="#" alt="Right half" title="Right region"/>
+        </map>
+        <small style="color:var(--text-muted);">Hover over left/right of the image (two clickable areas via &lt;map&gt;+&lt;area&gt;)</small>
+      </div>
+      <pre style="margin-top:12px;"><span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"photo.jpg"</span> <span class="attr">usemap</span>=<span class="val">"#mymap"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;map</span> <span class="attr">name</span>=<span class="val">"mymap"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;area</span> <span class="attr">shape</span>=<span class="val">"rect"</span> <span class="attr">coords</span>=<span class="val">"0,0,200,150"</span> <span class="attr">href</span>=<span class="val">"page.html"</span> <span class="attr">alt</span>=<span class="val">"Region"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/map&gt;</span></pre>
+
+      <h3 style="margin-top:24px;">Global Attributes (on any element)</h3>
+      <div class="demo-grid" style="margin-top:12px;">
+        <div class="demo-item"><code>id="unique"</code> Unique identifier</div>
+        <div class="demo-item"><code>class="name"</code> CSS class</div>
+        <div class="demo-item"><code>style="..."</code> Inline CSS</div>
+        <div class="demo-item"><code>title="tip"</code> Tooltip text</div>
+        <div class="demo-item"><code>lang="en"</code> Language</div>
+        <div class="demo-item"><code>dir="ltr"</code> Text direction</div>
+        <div class="demo-item"><code>tabindex="0"</code> Tab order</div>
+        <div class="demo-item"><code>hidden</code> Hide element</div>
+        <div class="demo-item"><code>contenteditable</code> Editable</div>
+        <div class="demo-item"><code>draggable</code> Draggable</div>
+        <div class="demo-item"><code>aria-label</code> Accessibility</div>
+        <div class="demo-item"><code>data-custom</code> Custom data</div>
+      </div>
+
+      <h3 style="margin-top:24px;">Live editable via <code>contenteditable</code></h3>
+      <div contenteditable="true" style="background:var(--surface2);border:1px dashed var(--accent3);border-radius:6px;padding:14px;color:var(--text);outline:none;min-height:50px;font-family:var(--body);">
+        ✏️ Click here and type — this div is <code>contenteditable="true"</code>!
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ════════════════════════════════════════════ FOOTER -->
+<footer>
+  <address>
+    HTML Complete Reference — Built with pure HTML, CSS &amp; vanilla JavaScript<br/>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element" target="_blank" rel="noopener">MDN HTML Element Reference ↗</a>
+  </address>
+  <p style="margin-top:10px;">All elements • All attributes • All categories — in one file</p>
+</footer>
+
+<!-- ════════════════════════════════════════════ SCRIPTS -->
+<script>
+  // ── Canvas Drawing
+  const canvas = document.getElementById('myCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+
+    // Background
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0d0d18');
+    bg.addColorStop(1, '#12102a');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Title
+    ctx.fillStyle = '#888899';
+    ctx.font = '11px JetBrains Mono, monospace';
+    ctx.fillText('Canvas Demo — shapes, gradients, text, arcs', 14, 20);
+
+    // Gradient rect
+    const gr = ctx.createLinearGradient(20, 0, 120, 0);
+    gr.addColorStop(0, '#ff6b35');
+    gr.addColorStop(1, '#7c6af7');
+    ctx.fillStyle = gr;
+    ctx.beginPath();
+    ctx.roundRect(20, 35, 100, 60, 10);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 11px Syne, sans-serif';
+    ctx.fillText('fillRect', 44, 70);
+
+    // Circle
+    ctx.beginPath();
+    ctx.arc(190, 65, 38, 0, Math.PI * 2);
+    ctx.strokeStyle = '#00d4aa';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(0,212,170,0.1)';
+    ctx.fill();
+    ctx.fillStyle = '#00d4aa';
+    ctx.font = '11px monospace';
+    ctx.fillText('arc()', 173, 69);
+
+    // Arc progress
+    ctx.beginPath();
+    ctx.arc(310, 65, 38, -Math.PI/2, Math.PI * 1.2);
+    ctx.strokeStyle = '#7c6af7';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.fillStyle = '#7c6af7';
+    ctx.font = 'bold 13px Syne, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('75%', 310, 70);
+    ctx.textAlign = 'left';
+
+    // Triangle
+    ctx.beginPath();
+    ctx.moveTo(400, 100);
+    ctx.lineTo(440, 35);
+    ctx.lineTo(480, 100);
+    ctx.closePath();
+    const tg = ctx.createLinearGradient(400,35,480,100);
+    tg.addColorStop(0,'#ffd580');
+    tg.addColorStop(1,'#ff6b35');
+    ctx.fillStyle = tg;
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = '10px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('path', 440, 90);
+    ctx.textAlign = 'left';
+
+    // Bezier curve
+    ctx.beginPath();
+    ctx.moveTo(520, 110);
+    ctx.bezierCurveTo(540,30, 580,120, 590,40);
+    ctx.strokeStyle = '#ff8c7a';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = '#ff8c7a';
+    ctx.font = '10px monospace';
+    ctx.fillText('bezierCurve', 518, 130);
+
+    // Text
+    ctx.font = 'bold 16px Syne, sans-serif';
+    ctx.fillStyle = '#e8e8f0';
+    ctx.fillText('Hello, Canvas!', 20, 130);
+    ctx.font = '10px monospace';
+    ctx.fillStyle = '#888899';
+    ctx.fillText('strokeText ↓', 200, 130);
+    ctx.strokeStyle = '#ffd580';
+    ctx.lineWidth = 0.7;
+    ctx.font = 'bold 13px Syne, sans-serif';
+    ctx.strokeText('Outline', 200, 148);
+  }
+</script>
+
+</body>
+</html>
